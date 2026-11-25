@@ -1,0 +1,26 @@
+# Logs
+three-roots-app/logs
+three-roots-app/*.log
+three-roots-app/npm-debug.log*
+three-roots-app/yarn-debug.log*
+three-roots-app/yarn-error.log*
+three-roots-app/pnpm-debug.log*
+three-roots-app/lerna-debug.log*
+
+three-roots-app/node_modules
+three-roots-app/dist
+three-roots-app/dist-ssr
+three-roots-app/*.local
+
+/config.yml
+
+# Editor directories and files
+three-roots-app/.vscode/*
+!three-roots-app/.vscode/extensions.json
+three-roots-app/.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

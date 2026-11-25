@@ -326,3 +326,144 @@ CREATE PROCEDURE addAppt(newDate Date, newTime Time, newCustID INT)
 DELIMITER ;
 
 #TEST CALL
+
+#ADD PROCEDURE FOR ATTRIBUTE UPDATES
+#TEST ALL UPDATES
+
+DELIMITER $$
+
+CREATE PROCEDURE updateBugTreat(custName VARCHAR(50), plantName VARCHAR(50), newBugTreat BOOLEAN)
+
+    BEGIN
+        DECLARE foundCustID INT;
+        DECLARE foundPlantID INT;
+        
+        SELECT getCustID(custName) INTO foundCustID;
+        SELECT getPlantID(plantName) INTO foundPlantID;
+        
+        IF foundCustID != -1 AND foundPlantID != -1
+        THEN UPDATE custPlant
+        SET NeedBugTreat = newBugTreat
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+        
+        END IF;
+        
+        SELECT NeedBugTreat AS NewBugTreat
+        FROM custPlant
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+    
+    END$$
+
+DELIMITER ;
+
+
+DELIMITER $$
+
+CREATE PROCEDURE updateWaterFreq(custName VARCHAR(50), plantName VARCHAR(50), newWaterFreq INT)
+
+    BEGIN
+        DECLARE foundCustID INT;
+        DECLARE foundPlantID INT;
+        
+        SELECT getCustID(custName) INTO foundCustID;
+        SELECT getPlantID(plantName) INTO foundPlantID;
+        
+        IF foundCustID != -1 AND foundPlantID != -1
+        THEN UPDATE custPlant
+        SET WaterFreqDays = newWaterFreq
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+        
+        END IF;
+        
+        SELECT WaterFreqDays AS NewWaterFreq
+        FROM custPlant
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+    
+    END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE PROCEDURE updateWetness(custName VARCHAR(50), plantName VARCHAR(50), newWetness INT)
+
+    BEGIN
+        DECLARE foundCustID INT;
+        DECLARE foundPlantID INT;
+        
+        SELECT getCustID(custName) INTO foundCustID;
+        SELECT getPlantID(plantName) INTO foundPlantID;
+        
+        IF foundCustID != -1 AND foundPlantID != -1
+        THEN UPDATE custPlant
+        SET Wetness = newWetness
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+        
+        END IF;
+        
+        SELECT Wetness AS NewWetness
+        FROM custPlant
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+    
+    END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE PROCEDURE updateFert(custName VARCHAR(50), plantName VARCHAR(50), newFert BOOLEAN)
+
+    BEGIN
+        DECLARE foundCustID INT;
+        DECLARE foundPlantID INT;
+        
+        SELECT getCustID(custName) INTO foundCustID;
+        SELECT getPlantID(plantName) INTO foundPlantID;
+        
+        IF foundCustID != -1 AND foundPlantID != -1
+        THEN UPDATE custPlant
+        SET NeedFert = newFert
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+        
+        END IF;
+        
+        SELECT NeedFert AS NewFert
+        FROM custPlant
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+    
+    END$$
+
+DELIMITER ;
+
+DELIMITER $$
+
+CREATE PROCEDURE updateRepot(custName VARCHAR(50), plantName VARCHAR(50), newRepot BOOLEAN)
+
+    BEGIN
+        DECLARE foundCustID INT;
+        DECLARE foundPlantID INT;
+        
+        SELECT getCustID(custName) INTO foundCustID;
+        SELECT getPlantID(plantName) INTO foundPlantID;
+        
+        IF foundCustID != -1 AND foundPlantID != -1
+        THEN UPDATE custPlant
+        SET NeedRepot = newRepot
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+        
+        END IF;
+        
+        SELECT NeedRepot AS NewRepot
+        FROM custPlant
+        WHERE CustID = foundCustID AND PlantID = foundPlantID;
+    
+    END$$
+
+    DELIMITER ;
+-- `NeedBugTreat`
+-- `WaterFreqDays` 
+-- `Wetness` 
+-- `NeedFert` 
+-- `NeedRepot` 
+
+#ADD PROCEDURE FOR DELETING RECORDS
