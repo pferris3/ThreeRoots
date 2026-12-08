@@ -12,7 +12,7 @@ three-roots-app/dist
 three-roots-app/dist-ssr
 three-roots-app/*.local
 
-/config.yml
+/config.yaml
 
 # Editor directories and files
 three-roots-app/.vscode/*
